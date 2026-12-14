@@ -15,14 +15,14 @@ import (
 func TestStepsAskEverythingOnAFreshInstall(t *testing.T) {
 	info := host.Info{OS: "linux", ServiceManager: "systemd"}
 
-	assert.Equal(t, []string{"login", "ports", "inference", "github", "aa", "claude-code", "task-skills", "boards", "services"}, Steps(engine.Known{}, info))
+	assert.Equal(t, []string{"login", "ports", "inference", "github", "claude-code", "task-skills", "boards", "services"}, Steps(engine.Known{}, info))
 }
 
 func TestStepsSkipWhatTheOldConfigProvided(t *testing.T) {
 	info := host.Info{OS: "linux", ServiceManager: "systemd"}
 	known := engine.Known{AuthMode: true, Ports: true, OpenRouterKey: true, DefaultModel: true, GitHub: true, TaskSkills: true, Boards: true}
 
-	assert.Equal(t, []string{"aa", "claude-code", "services"}, Steps(known, info))
+	assert.Equal(t, []string{"claude-code", "services"}, Steps(known, info))
 
 	known.DefaultModel = false
 	assert.Contains(t, Steps(known, info), "inference", "inference is asked while the key or the model is missing")

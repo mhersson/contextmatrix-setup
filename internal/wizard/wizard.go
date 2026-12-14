@@ -78,7 +78,6 @@ const (
 	stepPorts      = "ports"
 	stepInference  = "inference"
 	stepGitHub     = "github"
-	stepAA         = "aa"
 	stepClaudeCode = "claude-code"
 	stepTaskSkills = "task-skills"
 	stepBoards     = "boards"
@@ -101,7 +100,6 @@ func Steps(known engine.Known, info host.Info) []string {
 	add(stepPorts, known.Ports)
 	add(stepInference, known.OpenRouterKey && known.DefaultModel)
 	add(stepGitHub, known.GitHub)
-	add(stepAA, known.AAKey)
 	add(stepClaudeCode, known.ClaudeCodeToken)
 	add(stepTaskSkills, known.TaskSkills)
 	add(stepBoards, known.Boards)
@@ -230,19 +228,11 @@ func Run(in engine.Answers, known engine.Known, info host.Info, open func(url st
 	rest := func() (*huh.Form, error) {
 		var groups []*huh.Group
 
-		if asked[stepAA] {
-			groups = append(groups, huh.NewGroup(
-				huh.NewNote().Title("Artificial Analysis").Description("Optional. Enables live model quality scores for the selector and prices Claude Code subscription usage: "+
-					"without it, subscription costs show $0. Free tier at https://artificialanalysis.ai"),
-				huh.NewInput().Title("Artificial Analysis API key").EchoMode(huh.EchoModePassword).Value(&a.AAKey),
-			))
-		}
-
 		if asked[stepClaudeCode] {
 			groups = append(groups, huh.NewGroup(
 				huh.NewNote().Title("Claude Code subscription").Description(note("Optional. A Claude Max or Ultra subscription token from `claude setup-token` (valid one year). "+
 					"Lets ContextMatrix run work on the subscription instead of OpenRouter. Only the token's owner may drive runs. "+
-					"Its usage is priced from the Artificial Analysis key; without that key, subscription costs show $0. "+
+					"Claude Code reports the cost of its usage, which ContextMatrix shows as API-equivalent, not billed. "+
 					"Leave empty to use OpenRouter only.")),
 				huh.NewInput().Title("Claude Code token").EchoMode(huh.EchoModePassword).Value(&a.ClaudeCodeToken).
 					Validate(claudeCodeTokenInput),
@@ -340,9 +330,9 @@ func Summary(a engine.Answers) string {
 
 	return fmt.Sprintf(
 		"login mode      %s\nports           server %d, agent %d, chat %d, architect %d\nOpenRouter key  %s\ndefault model   %s\n"+
-			"architect model %s\nGitHub          %s\nAA key          %s\nClaude Code     %s\ntask skills     %s\nboards          %s (%s)\nservices        %v (linger %v)",
+			"architect model %s\nGitHub          %s\nClaude Code     %s\ntask skills     %s\nboards          %s (%s)\nservices        %v (linger %v)",
 		a.AuthMode, a.ServerPort, a.AgentPort, a.ChatPort, a.ArchitectPort, mask(a.OpenRouterKey), a.DefaultModel,
-		a.ArchitectModel, a.GitHubMode, mask(a.AAKey), mask(a.ClaudeCodeToken), or(a.TaskSkillsURL, "local only"), or(a.BoardsURL, "local only"), a.BoardsName, a.Services, a.Linger)
+		a.ArchitectModel, a.GitHubMode, mask(a.ClaudeCodeToken), or(a.TaskSkillsURL, "local only"), or(a.BoardsURL, "local only"), a.BoardsName, a.Services, a.Linger)
 }
 
 // claudeCodeTokenInput accepts an empty answer, since the screen is optional,
