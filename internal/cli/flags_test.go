@@ -53,7 +53,7 @@ func TestOverlayChangedFlags(t *testing.T) {
 		AuthMode: "multi", ServerPort: 8080, AgentPort: 9092, ChatPort: 9093, ArchitectPort: 9095,
 		OpenRouterKey: "carried-key", DefaultModel: "carried/model", ArchitectModel: "carried/architect",
 		GitHubMode: "app", GitHubPAT: "carried-pat", GitHubAppID: 7, GitHubInstallID: 8,
-		GitHubKeyFile: "/carried/key.pem", AAKey: "carried-aa",
+		GitHubKeyFile: "/carried/key.pem",
 		TaskSkillsURL: "https://example.test/skills.git", BoardsURL: "https://example.test/boards.git",
 		BoardsName: "carried-boards",
 	}
@@ -75,7 +75,6 @@ func TestOverlayChangedFlags(t *testing.T) {
 	assert.Equal(t, int64(7), prefill.GitHubAppID)
 	assert.Equal(t, int64(8), prefill.GitHubInstallID)
 	assert.Equal(t, "/carried/key.pem", prefill.GitHubKeyFile)
-	assert.Equal(t, "carried-aa", prefill.AAKey)
 	assert.Equal(t, "https://example.test/skills.git", prefill.TaskSkillsURL)
 	assert.Equal(t, "https://example.test/boards.git", prefill.BoardsURL)
 	assert.Equal(t, "carried-boards", prefill.BoardsName)

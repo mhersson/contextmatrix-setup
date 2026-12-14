@@ -32,7 +32,6 @@ type Answers struct {
 	GitHubAppID     int64
 	GitHubInstallID int64
 	GitHubKeyFile   string
-	AAKey           string
 	ClaudeCodeToken string
 	TaskSkillsURL   string
 	BoardsURL       string
@@ -49,7 +48,6 @@ type Known struct {
 	OpenRouterKey   bool
 	DefaultModel    bool
 	GitHub          bool
-	AAKey           bool
 	ClaudeCodeToken bool
 	TaskSkills      bool
 	Boards          bool

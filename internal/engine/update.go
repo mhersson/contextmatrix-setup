@@ -713,10 +713,6 @@ func AnswersFrom(t Trees) (Answers, Known) {
 		a.OpenRouterKey, k.OpenRouterKey = s, true
 	}
 
-	if s := str(t.Server, "backends.agent.aa_api_key"); s != "" {
-		a.AAKey, k.AAKey = s, true
-	}
-
 	// A carried token the server cannot use is asked for again rather than
 	// failing a migration whose wizard would skip its screen.
 	if s := strings.TrimSpace(str(t.Server, claudeCodeTokenKey)); s != "" && CheckClaudeCodeToken(s) == nil {

@@ -28,7 +28,6 @@ llm_endpoint:
 backends:
   agent:
     default_model: old/model
-    aa_api_key: aa-key
 github:
   auth_mode: app
   app:
@@ -55,14 +54,13 @@ boards:
 	assert.Equal(t, int64(12), a.GitHubAppID)
 	assert.Equal(t, int64(34), a.GitHubInstallID)
 	assert.Equal(t, "~/.config/contextmatrix/app.pem", a.GitHubKeyFile)
-	assert.Equal(t, "aa-key", a.AAKey)
 	assert.Equal(t, "https://example.test/skills.git", a.TaskSkillsURL)
 	assert.Equal(t, "https://example.test/team-boards.git", a.BoardsURL)
 	assert.Equal(t, "team-boards", a.BoardsName)
 
 	assert.Equal(t, Known{
 		AuthMode: true, Ports: true, OpenRouterKey: true, DefaultModel: true,
-		GitHub: true, AAKey: true, TaskSkills: true, Boards: true,
+		GitHub: true, TaskSkills: true, Boards: true,
 	}, known)
 }
 
