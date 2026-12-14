@@ -330,10 +330,6 @@ func forcedAnswers(a, prefill Answers, trees Trees) map[string]map[string]any {
 		server("llm_endpoint.type", "llm_endpoint.api_key")
 	}
 
-	if a.AAKey != "" {
-		server("backends.agent.aa_api_key")
-	}
-
 	if a.ClaudeCodeToken != "" && a.ClaudeCodeToken != prefill.ClaudeCodeToken {
 		server(claudeCodeTokenKey)
 	}

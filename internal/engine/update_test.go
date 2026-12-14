@@ -277,6 +277,43 @@ func TestUpdateKeepsManualEditsAndDropsStaleKeys(t *testing.T) {
 	assert.Equal(t, []string{"contextmatrix"}, restarts(h), "config changed, server restarted")
 }
 
+func TestUpdateDropsTheRemovedModelSelectionKeys(t *testing.T) {
+	h := installed(t, true)
+
+	removed := map[string]any{
+		"llm_endpoint.reasoning_effort":        "high",
+		"backends.agent.aa_api_key":            "aa-secret-value",
+		"backends.agent.model_allowlist":       []any{"vendor/model-a", "vendor/model-b"},
+		"backends.agent.favorites":             map[string]any{"coder": "vendor/model-a"},
+		"backends.agent.model_priors":          map[string]any{"vendor/model-a": 0.8},
+		"backends.agent.catalog_quality_floor": 0.5,
+		"token_costs":                          map[string]any{"vendor/model-a": 1.5},
+	}
+
+	server, _, _ := configsync.LoadFile(h.e.L.ServerConfig())
+	configsync.Set(server, "log_level", "debug")
+
+	for path, value := range removed {
+		configsync.Set(server, path, value)
+	}
+
+	data, _ := configsync.Encode(server, "x")
+	require.NoError(t, os.WriteFile(h.e.L.ServerConfig(), data, 0o600))
+
+	require.NoError(t, h.e.Update(context.Background(), UpdateOptions{Yes: true}))
+
+	server, _, _ = configsync.LoadFile(h.e.L.ServerConfig())
+	assert.Equal(t, "debug", get(t, server, "log_level"))
+
+	for path := range removed {
+		_, has := configsync.Get(server, path)
+		assert.False(t, has, path)
+		assert.Contains(t, h.out.String(), path)
+	}
+
+	assert.NotContains(t, h.out.String(), "aa-secret-value")
+}
+
 func TestUpdateFailedImageBuildIsAProblem(t *testing.T) {
 	h := installed(t, true)
 	h.git.heads["contextmatrix-agent"] = "b9999999999"

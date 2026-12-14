@@ -63,7 +63,6 @@ func Opinionated(a Answers, f Facts) Trees {
 	configsync.Set(s, "backends.agent.api_key", f.Keys.Agent)
 	configsync.Set(s, "backends.agent.enabled", f.Docker)
 	configsync.Set(s, "backends.agent.default_model", a.DefaultModel)
-	configsync.Set(s, "backends.agent.aa_api_key", a.AAKey)
 
 	if a.ClaudeCodeToken != "" {
 		configsync.Set(s, claudeCodeTokenKey, a.ClaudeCodeToken)

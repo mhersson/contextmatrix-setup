@@ -36,7 +36,6 @@ func TestOpinionatedServer(t *testing.T) {
 	a := DefaultAnswers()
 	a.AuthMode = "none"
 	a.OpenRouterKey = "or-key"
-	a.AAKey = "aa-key"
 	a.BoardsURL = "https://github.com/org/team.git"
 	a.TaskSkillsURL = "https://github.com/org/skills.git"
 	a.GitHubMode = "pat"
@@ -61,7 +60,6 @@ func TestOpinionatedServer(t *testing.T) {
 	assert.Equal(t, "agentkey", get(t, s, "backends.agent.api_key"))
 	assert.Equal(t, true, get(t, s, "backends.agent.enabled"))
 	assert.Equal(t, DefaultModel, get(t, s, "backends.agent.default_model"))
-	assert.Equal(t, "aa-key", get(t, s, "backends.agent.aa_api_key"))
 	assert.Equal(t, "http://localhost:19093", get(t, s, "backends.chat.url"))
 	assert.Equal(t, "chatkey", get(t, s, "backends.chat.api_key"))
 	assert.Equal(t, DefaultModel, get(t, s, "backends.chat.default_model"))
@@ -220,7 +218,6 @@ func TestForcedAnswersFollowsEachChangedField(t *testing.T) {
 	a.DefaultModel = "new/model"
 	a.ArchitectModel = "new/architect"
 	a.OpenRouterKey = "or"
-	a.AAKey = "aa"
 	a.BoardsURL = "https://github.com/org/team.git"
 	a.TaskSkillsURL = "https://github.com/org/skills.git"
 	a.Normalize()
@@ -237,7 +234,6 @@ func TestForcedAnswersFollowsEachChangedField(t *testing.T) {
 		"backends.architect.default_model": "new/architect",
 		"llm_endpoint.type":                "openrouter",
 		"llm_endpoint.api_key":             "or",
-		"backends.agent.aa_api_key":        "aa",
 		"boards.dir":                       "/home/u/.contextmatrix/boards/team",
 		"boards.git_remote_url":            "https://github.com/org/team.git",
 		"boards.git_clone_on_empty":        true,
