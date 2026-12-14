@@ -8,7 +8,6 @@ llm_endpoint:
   type: ""
   base_url: ""
   api_key: ""
-token_costs: {}
 boards:
   name: boards
   dir: ""
@@ -26,8 +25,6 @@ backends:
     api_key: ""
     enabled: false
     default_model: ""
-    aa_api_key: ""
-    model_allowlist: []
   chat:
     url: ""
     api_key: ""
