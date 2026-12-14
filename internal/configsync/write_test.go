@@ -57,23 +57,23 @@ func TestHash(t *testing.T) {
 	assert.Len(t, Hash(nil), 64)
 }
 
-func TestEncodeWritesTokenCostsInTheExampleStyle(t *testing.T) {
+func TestEncodeWritesFloatsInDecimal(t *testing.T) {
 	tr := Tree{
-		"token_costs": map[string]any{
-			"claude-haiku-4-5":  map[string]any{"completion": 4e-06, "prompt": 8e-07},
-			"claude-sonnet-4-6": map[string]any{"completion": 1.5e-05, "prompt": 3e-06},
+		"rates": map[string]any{
+			"small": map[string]any{"low": 8e-07, "high": 4e-06},
+			"mid":   map[string]any{"low": 3e-06, "high": 1.5e-05},
 		},
-		"selector_price_headroom": 1.5,
-		"port":                    18080,
+		"ratio": 1.5,
+		"port":  18080,
 	}
 
 	data, err := Encode(tr, "ref")
 	require.NoError(t, err)
 
 	out := string(data)
-	assert.Contains(t, out, "  claude-haiku-4-5: {prompt: 0.0000008, completion: 0.000004}\n")
-	assert.Contains(t, out, "  claude-sonnet-4-6: {prompt: 0.000003, completion: 0.000015}\n")
-	assert.Contains(t, out, "selector_price_headroom: 1.5\n")
+	assert.Contains(t, out, "low: 0.0000008\n")
+	assert.Contains(t, out, "high: 0.000015\n")
+	assert.Contains(t, out, "ratio: 1.5\n")
 	assert.Contains(t, out, "port: 18080\n")
 	assert.NotContains(t, out, "e-0", "no exponent notation anywhere")
 
